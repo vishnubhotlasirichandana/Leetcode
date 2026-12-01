@@ -1,13 +1,10 @@
-class Solution(object):
-    def func(self,num):
-        if num == 0 or num == 1:
-            return num
-        return self.func(num-1)+self.func(num-2)
+class Solution:
     def fib(self, n):
-        ans = self.func(n)
-        return ans
-        """
-        :type n: int
-        :rtype: int
-        """
-        
+        if n <= 1:
+            return n
+
+        a, b = 0, 1
+        for _ in range(2, n + 1):
+            a, b = b, a + b
+
+        return b
